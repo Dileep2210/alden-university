@@ -1,0 +1,82 @@
+.stepper {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.stepper-track {
+  position: absolute;
+  top: 17px;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  background: var(--card-border);
+  border-radius: 100px;
+  z-index: 0;
+}
+
+.stepper-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--gold);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stepper-nodes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stepper-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.stepper-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #fff;
+  border: 2px solid var(--card-border);
+  color: var(--muted);
+  transition: all 0.35s ease;
+}
+
+.stepper-node-active .stepper-dot {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+  transform: scale(1.1);
+}
+
+.stepper-node-done .stepper-dot {
+  border-color: var(--gold);
+  background: #fff;
+  color: var(--gold-dark);
+}
+
+.stepper-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.stepper-node-active .stepper-label {
+  color: var(--navy);
+}
+
+@media (max-width: 640px) {
+  .stepper-label {
+    display: none;
+  }
+}

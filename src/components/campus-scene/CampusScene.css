@@ -1,0 +1,189 @@
+.campus-scene {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 56vw, 680px);
+  overflow: hidden;
+  border-radius: 0 0 48px 48px;
+}
+
+.campus-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.campus-flag {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: flagWave 1.4s ease-in-out infinite;
+}
+
+@keyframes flagWave {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(-8deg) scaleX(0.92);
+  }
+}
+
+.campus-trees {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.c-tree {
+  position: absolute;
+  bottom: 22%;
+  filter: drop-shadow(0 8px 10px rgba(15, 30, 61, 0.15));
+}
+
+.c-tree-1 {
+  left: 3%;
+  width: clamp(70px, 8vw, 130px);
+}
+
+.c-tree-2 {
+  left: 12%;
+  width: clamp(50px, 6vw, 90px);
+  bottom: 20%;
+  opacity: 0.85;
+}
+
+.c-tree-3 {
+  right: 4%;
+  width: clamp(80px, 9vw, 150px);
+}
+
+.c-tree-4 {
+  right: 14%;
+  width: clamp(55px, 6vw, 95px);
+  bottom: 20%;
+  opacity: 0.85;
+}
+
+.campus-building {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  width: clamp(320px, 34vw, 520px);
+  z-index: 2;
+}
+
+.campus-building svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 24px rgba(15, 30, 61, 0.25));
+}
+
+.campus-plaza {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #d8cebd, #c3b79f);
+}
+
+.campus-foreground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.campus-walker {
+  position: absolute;
+  left: -10%;
+}
+
+.campus-walker svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(15, 30, 61, 0.25));
+}
+
+.campus-walker-1 {
+  width: clamp(26px, 2.6vw, 40px);
+  bottom: 10%;
+}
+
+.campus-walker-2 {
+  width: clamp(22px, 2.2vw, 34px);
+  bottom: 15%;
+  opacity: 0.9;
+}
+
+.campus-walker-3 {
+  width: clamp(20px, 2vw, 30px);
+  bottom: 19%;
+  opacity: 0.8;
+}
+
+.campus-float {
+  position: absolute;
+  left: -8%;
+  top: 60%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.campus-float svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(15, 30, 61, 0.2));
+}
+
+.campus-float-cap1 {
+  width: clamp(40px, 4vw, 60px);
+}
+
+.campus-float-cap2 {
+  width: clamp(32px, 3.2vw, 48px);
+  opacity: 0.85;
+}
+
+.campus-float-book1 {
+  width: clamp(34px, 3.4vw, 50px);
+  opacity: 0.9;
+}
+
+@media (max-width: 700px) {
+  .campus-scene {
+    border-radius: 0 0 32px 32px;
+  }
+
+  /* On mobile the hero copy stacks above the building instead of sitting
+     beside it (there's no horizontal room), so the scene needs enough
+     extra height for the building to clear the text without overlapping. */
+  .campus-scene {
+    height: 640px;
+  }
+
+  /* The building's clamp() has a 320px floor for desktop legibility, which
+     overwhelms narrow viewports — cap it relative to the viewport instead. */
+  .campus-building {
+    width: min(260px, 58vw);
+    bottom: 3%;
+  }
+
+  .c-tree-1,
+  .c-tree-3 {
+    width: clamp(50px, 16vw, 90px);
+    bottom: 14%;
+  }
+
+  .c-tree-2,
+  .c-tree-4 {
+    width: clamp(38px, 12vw, 60px);
+    bottom: 12%;
+  }
+}
